@@ -16,6 +16,8 @@ playbutton = pygame.Surface((250, 100))
 playbutton.fill ((220, 185, 250))
 playbuttonRect = playbutton.get_rect(center=(WIDTH // 2, HEIGHT // 2 ))
 
+def generateCubes(self, size):
+    pass
 
 running = True
 buttonActive = True
@@ -40,6 +42,6 @@ while running:
 
     if inGame == True:
         screen.blit(blocksurface, blocksurfaceRect)
-        print("i work yo")
+        
 
     pygame.display.flip()
