@@ -16,27 +16,30 @@ playbutton = pygame.Surface((250, 100))
 playbutton.fill ((220, 185, 250))
 playbuttonRect = playbutton.get_rect(center=(WIDTH // 2, HEIGHT // 2 ))
 
-def checkcollision(self, other):
-    if (self.rect.left < other.rect.right
-        and self.rect.right > other.rect.left
-        and self.rect.top < other.rect.bottom
-        and self.rect.bottom > other.rect.top
-    ): return True
-    else:
-        return False
 
 running = True
+buttonActive = True
+inGame = False
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT: 
             running = False
 
-    mousePos = pygame.mouse.get_pos
-    checkcollision()
-
-
+    mousePos = pygame.mouse.get_pos()
     screen.fill((30, 30, 40))
 
+    #when PLAY button only showed
+    if buttonActive:
+        screen.blit(playbutton, playbuttonRect)
 
-    screen.blit(blocksurface, blocksurfaceRect)
+    #when PLAY button pressed
+    if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+        if playbuttonRect.collidepoint(mousePos):
+            inGame = True
+            buttonActive = False
+
+    if inGame == True:
+        screen.blit(blocksurface, blocksurfaceRect)
+        print("i work yo")
+
     pygame.display.flip()
