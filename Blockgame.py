@@ -16,8 +16,11 @@ playbutton = pygame.Surface((250, 100))
 playbutton.fill ((220, 185, 250))
 playbuttonRect = playbutton.get_rect(center=(WIDTH // 2, HEIGHT // 2 ))
 
-def generateCubes(self, size):
+def generateCubes(self, size): #size is like 2x2, 3x3, 4x4 (the numbers)
+    # CubeSize = blocksurface / size
     pass
+
+print(blocksurface)
 
 running = True
 buttonActive = True
