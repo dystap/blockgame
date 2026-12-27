@@ -3,8 +3,35 @@ import os
 
 pygame.init()
 
+#init here :3
 WIDTH, HEIGHT = 540, 960
 screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.SCALED)
+clock = pygame.time.Clock()
+rows,cols = 8, 8
+cellSize = (WIDTH - 60) // cols #how big each block is
+gridOrigin = (30, 120)
+
+#block tray placement
+trayY = 670
+trayCell = 30
+traySlotWidth =  WIDTH // 3   #the shapes slots 
+
+shapes = {
+    "single": [[1]],
+    "line_3_h": [[1, 1, 1]],
+    "line_3_v": [[1], [1], [1]],
+    "square_2x2": [
+        [1, 1],
+        [1, 1],
+    ],
+    "l_shape": [
+        [1, 0],
+        [1, 0],
+        [1, 1],
+    ],
+} #honestly idk if this will work accordingly
+
+
 
 #Surface for the blocks 
 blocksurface = pygame.Surface((450,450))
@@ -16,11 +43,7 @@ playbutton = pygame.Surface((250, 100))
 playbutton.fill ((220, 185, 250))
 playbuttonRect = playbutton.get_rect(center=(WIDTH // 2, HEIGHT // 2 ))
 
-def generateCubes(self, size): #size is like 2x2, 3x3, 4x4 (the numbers)
-    # CubeSize = blocksurface / size
-    pass
 
-print(blocksurface)
 
 running = True
 buttonActive = True
